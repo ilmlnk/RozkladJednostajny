@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Rozkład jednostajny</h2>
+  <div class="canvas-wrapper">
+    <canvas #mainCanvas width="600" height="400"></canvas>
+  </div>
+
+  <div class="stats">
+    <p>Próbki: <strong>{{ engine.totalSamples }}</strong></p>
+    <p>Tryb: <strong>{{ isLoadBalancerMode ? 'Load Balancer' : currentMode }}</strong></p>
+  </div>
+
+  <div class="controls">
+    <button (click)="setDistributionMode(uniformDistribution)" [class.active]="!isLoadBalancerMode && currentMode === uniformDistribution">Jednostajny</button>
+    <button (click)="setDistributionMode(normalDistribution)" [class.active]="!isLoadBalancerMode && currentMode === normalDistribution">Normalny</button>
+    <button (click)="enableLoadBalancerMode()" [class.active]="isLoadBalancerMode" style="border-color: #e67e22; color: #e67e22;">Load Balancer</button>
+    <button (click)="togglePause()">{{ isPaused ? 'Wznów' : 'Stop' }}</button>
+    <button (click)="reset()" class="reset">Reset</button>
+  </div>
+</div>
